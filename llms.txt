@@ -1,11 +1,13 @@
 # AnimSpec Atelier
 
-> A museum of artist-led moving images and stills made with AnimSpec.
+> A museum of artist-led moving images, stills and interactive art made with AnimSpec.
 
 ## Collection
 
-- [Exhibitions](https://animspec.github.io/atelier/#exhibitions) — Light Years Apart and The Moon Keeps Time
-- [Stills](https://animspec.github.io/atelier/#stills) — Six views from two works
+- [Exhibitions](https://animspec.github.io/atelier/#exhibitions) — Light Years Apart, The Moon Keeps Time and The Smallest Storm
+- [The Smallest Storm](https://animspec.github.io/atelier/#the-smallest-storm) — A 32-second film inspired by the Navier–Stokes problem. Two vortex rings collide in a finite simulation. The mathematical question remains open.
+- [Interactive sculpture](https://animspec.github.io/atelier/storm/) — Turn five moments from the film and isolate the jade or ember current
+- [Stills](https://animspec.github.io/atelier/#stills) — Nine views from three works
 - [Studio](https://animspec.github.io/atelier/#studio) — Compare two 12-second studies, changing one light gesture
 - [Sources and rights](https://animspec.github.io/atelier/credits.html) — Credit the original sources and distinguish measured values from the artist’s choices
 

@@ -9,7 +9,12 @@ const works = [
   {title:'The Moon Keeps Time', emphasis:'Time',src:'the-moon-keeps-time', image:'tide', seconds:24,
     alt:'A luminous disc over ridges of dark blue water drawn in fine gold lines.',
     description:'An engraved sea rises and falls beneath a changing disc. Its measured tide spans one day in San Francisco Bay. Soft instrumental music accompanies the moving print.',
-    notes:'On June 5, 2023, a gauge at San Francisco recorded the water level every six minutes. In this print each second takes us through an hour of that day. The disc is an imagined clock. The water follows the measurements.'}
+    notes:'On June 5, 2023, a gauge at San Francisco recorded the water level every six minutes. In this print each second takes us through an hour of that day. The disc is an imagined clock. The water follows the measurements.'},
+  {title:'The Smallest Storm', emphasis:'Storm', src:'the-smallest-storm', image:'folding', seconds:32,
+    sculpture:'storm/index.html',
+    alt:'Jade and ember strands form a luminous ring around a tangle of fine red threads.',
+    description:'Two glowing rings approach and fold into one another. A low sustained note gives way to bell tones as the view turns and moves inside the strands.',
+    notes:'Jade and ember tell you where each particle began. At 18.5 seconds the view down the axis turns two rings into one. Open the sculpture and turn that moment sideways. How much of the collision can you still see?'}
 ]
 const plates = [
   [0,'profiles','Recognition','Two nearly formed profiles look across a black interval.'],
@@ -17,7 +22,10 @@ const plates = [
   [0,'iris','Afterimage','Loops of blue and amber starlight turn around a dark centre.'],
   [1,'high','Midnight',works[1].alt],
   [1,'low','Low water','A pale morning sky opens above the lowest tide.'],
-  [1,'evening','Afternoon','A red disc hangs over the bay at four in the afternoon.']
+  [1,'evening','Afternoon','A red disc hangs over the bay at four in the afternoon.'],
+  [2,'approach','Approach','Two rippling rings of blue-green and red light drift toward one another.'],
+  [2,'folding','Folding',works[2].alt],
+  [2,'filaments','Filaments','A close view of delicate red threads between arcs of blue and green particles.']
 ]
 const icon = (name,cls='') => '<svg aria-hidden="true" class="'+cls+'"><use href="#'+name+'"/></svg>'
 let featured=0
@@ -27,6 +35,8 @@ function feature(step){
   $('.back').src='media/'+w.image+'.jpg'
   $('.back').alt=w.alt
   $('.hero').classList.toggle('sea',featured===1)
+  $('.hero').classList.toggle('storm',!!w.sculpture)
+  $('.explore').hidden=!w.sculpture
   $('h1').innerHTML=w.title.replace(w.emphasis,'<i>'+w.emphasis+'</i>')
   $('.runtime').textContent='00:'+w.seconds
   $('#count').textContent='0'+(featured+1)
@@ -51,6 +61,9 @@ function viewer(kind,title){
 }
 $('#dismiss').onclick=()=>modal.close()
 modal.onclose=()=>{display.replaceChildren();plateIndex=null}
+function sculptureLink(w){
+  return w.sculpture ? '<a class="outline" href="'+w.sculpture+'">Explore sculpture '+icon('arrow','up')+'</a>' : ''
+}
 function watch(i){
   const w=works[i]
   viewer('Screening room   /   0'+(i+1),w.title)
@@ -60,7 +73,7 @@ function watch(i){
   v.setAttribute('aria-label',w.title)
   v.controls=v.playsInline=v.loop=true
   display.append(v)
-  under.innerHTML='<p>'+w.description+'</p><a class="link" href="'+v.src+'">Open MP4 '+icon('arrow','up')+'</a>'
+  under.innerHTML='<p>'+w.description+'</p>'+sculptureLink(w)+'<a class="link" href="'+v.src+'">Open MP4 '+icon('arrow','up')+'</a>'
   v.play().catch(()=>{ /* Native controls remain available for manual playback. */ })
 }
 function notes(i){
@@ -68,7 +81,7 @@ function notes(i){
   viewer('Exhibition notes   /   0'+(i+1),w.title)
   display.innerHTML='<div class="label"><img src="media/'+w.image+'.jpg" alt="'+w.alt+'"><div><p>'+w.notes+'</p><p>Moving image with sound · '+w.seconds+' seconds</p><button class="primary">'+icon('play')+'Watch film</button></div></div>'
   $('.label button').onclick=()=>watch(i)
-  under.innerHTML='<a class="link" href="credits.html">Sources and credits '+icon('arrow','up')+'</a>'
+  under.innerHTML=sculptureLink(w)+'<a class="link" href="credits.html">Sources and credits '+icon('arrow','up')+'</a>'
 }
 $('#watch').onclick=()=>watch(featured)
 $('#details').onclick=()=>notes(featured)

@@ -21,7 +21,7 @@ jobs:
       - name: Collect the museum, its media and credits
         run: |
           mkdir _site
-          cp -R index.html credits.html museum.css museum.js mark.svg fonts media llms.txt HYG-licence.txt MediaPipe.txt _site/
+          cp -R index.html credits.html museum.css museum.js mark.svg fonts media storm llms.txt HYG-licence.txt MediaPipe.txt _site/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

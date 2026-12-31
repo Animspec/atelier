@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AnimSpec Atelier — A museum of moving images</title>
-<meta name="description" content="Two moving artworks, six stills and a studio experiment. Watch Light Years Apart and The Moon Keeps Time in the AnimSpec Atelier collection.">
+<meta name="description" content="Watch three films, view nine stills and turn the currents in The Smallest Storm, an interactive sculpture inspired by the Navier–Stokes problem.">
 <meta name="theme-color" content="#08090a">
 <meta property="og:title" content="AnimSpec Atelier">
-<meta property="og:description" content="A museum of moving images. First exhibition — Light Years Apart.">
+<meta property="og:description" content="A museum of moving images. Explore The Smallest Storm, our first interactive sculpture.">
 <meta property="og:image" content="https://animspec.github.io/atelier/media/crossing.jpg">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="museum.css">
-<script defer src="museum.js"></script>
+<link rel="stylesheet" href="museum.css?v=3">
+<script defer src="museum.js?v=3"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -37,18 +37,19 @@
    <div class="actions">
     <button id="watch" class="primary"><svg><use href="#play"/></svg>Watch film</button>
     <span class="runtime">00:48</span>
+    <a class="link explore" href="storm/index.html" hidden>Explore sculpture <svg class="up"><use href="#arrow"/></svg></a>
     <button id="details" class="link">Exhibition notes <svg class="up"><use href="#arrow"/></svg></button>
    </div>
   </div>
   <div class="browsing">
-   <span id="count">01</span><span class="line"></span><span class="dim">02</span>
+   <span id="count">01</span><span class="line"></span><span class="dim">03</span>
    <button aria-label="Previous exhibition" id="prev" class="round"><svg class="left"><use href="#arrow"/></svg></button>
    <button aria-label="Next exhibition" id="next" class="round"><svg><use href="#arrow"/></svg></button>
   </div>
  </div>
 </section>
 <section class="block" id="exhibitions">
- <div class="sectionTitle"><h2>Exhibitions</h2><span class="micro">Moving image &nbsp; / &nbsp; 02</span></div>
+ <div class="sectionTitle"><h2>Exhibitions</h2><span class="micro">Moving image &nbsp; / &nbsp; 03</span></div>
  <div class="works">
  <article>
   <button class="art" data-watch="0" aria-label="Watch Light Years Apart"><img src="media/profiles.jpg" loading="lazy" alt="Two profiles emerge from a field of stars"><span class="round"><svg><use href="#play"/></svg></span><small>00:48</small></button>
@@ -60,11 +61,24 @@
   <button class="caption" data-notes="1">The Moon Keeps Time <svg class="up"><use href="#arrow"/></svg></button>
   <p>A day in San Francisco Bay passes in 24 seconds. The tide draws every line of water.</p>
  </article>
+ <article id="the-smallest-storm" class="installation">
+  <button class="art" data-watch="2" aria-label="Watch The Smallest Storm"><img src="media/folding.jpg" loading="lazy" alt="A ragged ring of jade and red filaments against black"><span class="round"><svg><use href="#play"/></svg></span><small>00:32</small></button>
+  <div>
+   <div class="kicker">Film &amp; interactive sculpture</div>
+   <h2>The Smallest <i>Storm</i></h2>
+   <p>Two rings of fluid collide. Can you still follow one when they seem to become a single shape?</p>
+   <div class="tools">
+    <button class="primary" data-watch="2"><svg><use href="#play"/></svg>Watch film</button>
+    <a class="outline" href="storm/index.html">Explore sculpture <svg class="up"><use href="#arrow"/></svg></a>
+   </div>
+   <button class="link" data-notes="2">Exhibition notes <svg class="up"><use href="#arrow"/></svg></button>
+  </div>
+ </article>
  </div>
 </section>
 <section class="block" id="stills">
  <div class="sectionTitle"><h2>Stills</h2>
-  <div class="filters" aria-label="Filter stills"><button aria-pressed="true" data-filter="all">All</button><button data-filter="0" aria-pressed="false">Light Years Apart</button><button data-filter="1" aria-pressed="false">The Moon Keeps Time</button></div>
+  <div class="filters" aria-label="Filter stills"><button aria-pressed="true" data-filter="all">All</button><button data-filter="0" aria-pressed="false">Light Years Apart</button><button data-filter="1" aria-pressed="false">The Moon Keeps Time</button><button data-filter="2" aria-pressed="false">The Smallest Storm</button></div>
  </div>
  <div class="prints"></div>
 </section>
@@ -88,8 +102,8 @@
 <section class="block info">
  <div id="about"><div class="kicker">About the museum</div>
  <h2>AnimSpec <i>Atelier</i></h2>
- <p>A digital museum for moving images, stills and the experiments behind them. Our opening collection begins with two records of the natural world, a star catalogue and a day of tide measurements.</p>
- <p>Each work uses <a href="https://github.com/Animspec/animspec">AnimSpec</a> to turn an artist’s choices into a repeatable sequence of frames. Both scores were generated with OpenAI Sound.</p>
+ <p>A digital museum for moving images, stills and the experiments behind them. The collection draws on a star catalogue, a day of tide measurements and a simulation of two colliding vortex rings.</p>
+ <p>Each work uses <a href="https://github.com/Animspec/animspec">AnimSpec</a> to turn an artist’s choices into a repeatable sequence of frames. All three scores were generated with OpenAI Sound.</p>
  <a class="link" href="credits.html">Sources and credits <svg class="up"><use href="#arrow"/></svg></a></div>
  <div id="artists"><div class="kicker">For artists</div>
  <h2>Start a <i>study</i></h2>

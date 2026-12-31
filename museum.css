@@ -80,3 +80,26 @@ dialog::backdrop{background:black}.topbar,#under,#display{width:100%;max-width:1
 .skip:focus{transform:none}.mobileArtist{display:none}
 @media(max-width:950px){.mobileArtist{display:block}}
 @media(min-width:951px){.hero.sea h1{font-size:min(7.7vw,148px)}}
+.installation{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:4.5vw;align-items:center;margin-top:28px;scroll-margin-top:6vh}
+.installation .tools{flex-wrap:wrap;gap:12px;margin:24px 0 18px}
+.installation .outline{min-height:53px}
+.installation .link,.explore{color:var(--light)}.explore[hidden]{display:none}
+.hero.storm .actions{flex-wrap:wrap}
+.hero.storm h1{font-size:min(8vw,150px)}
+@media(max-width:950px){
+ .installation{grid-template-columns:1fr 1fr;gap:3vw}
+ .installation .tools{gap:8px;margin:16px 0}
+ .installation .tools>*{font-size:13px;padding:0 12px;min-height:46px;gap:6px}
+ .hero.storm h1{font-size:7.3vw}
+ .hero.storm .actions{gap:12px}
+}
+@media(max-width:700px){
+ .installation{grid-template-columns:1fr;gap:22px;margin-top:0}
+ .installation .kicker{font-size:10px}
+ .block .installation h2{margin:12px 0}
+ .hero.storm h1{font-size:11.6vw}
+ .hero.storm .back{height:57%;top:7%}
+ .hero.storm .actions{justify-content:start}
+ .hero.storm .runtime{display:none}
+ .hero.storm #details{flex-basis:100%;justify-content:start}
+}

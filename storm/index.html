@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>The Smallest Storm · AnimSpec Atelier</title>
+<link rel="icon" href="../mark.svg">
+<meta name="description" content="Turn five moments in a collision of two vortex rings. Isolate each current in this interactive sculpture from AnimSpec Atelier.">
+<meta property="og:title" content="The Smallest Storm · Interactive sculpture">
+<meta property="og:image" content="https://animspec.github.io/atelier/media/folding.jpg">
+<style>
+@font-face{font-family:Instrument;src:url(../fonts/instrument-serif-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Instrument;src:url(../fonts/instrument-serif-latin-400-italic.woff2);font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(../fonts/dm-sans-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
+
+*{box-sizing:border-box}body{margin:0;color:#eeeae3;background:#030609;font:15px/1.55 DM,system-ui,sans-serif;--rule:1px solid #323436;--ink:#9faaa8;--detail:#f1cc9d}
+main{margin:auto;max-width:1580px;padding:0 4vw}header,footer,.tools,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:68px;border-bottom:var(--rule)}small,.tag,button,footer,.measure{font:11px/1.5 ui-monospace,monospace;color:var(--ink);letter-spacing:.09em;text-transform:uppercase}
+.brand{font:28px Instrument,Georgia,serif;letter-spacing:-.01em}.brand i{color:var(--detail)}
+article{display:grid;grid-template-columns:28% 72%;align-items:center;position:relative}
+h1{font:normal clamp(39px,5vw,83px)/.98 Instrument,Georgia,serif;letter-spacing:-.02em;margin:23px 0}
+h1 i,.tag{color:var(--detail)}p{max-width:32ch;color:#bec3c1;font-size:15px}
+.rings{margin-top:26px;display:flex;gap:7px}
+button{border:var(--rule);border-radius:3px;background:#070c10;min-height:40px;padding:9px 14px;cursor:pointer}
+button:hover,button:focus-visible{color:white;border-color:var(--detail)}button[aria-pressed=true]{background:#202424;color:#fff;border-color:#7b8280}
+.rings button[aria-pressed=false]{opacity:.67;text-decoration:line-through}
+#cold{color:#79ede0}#warm{color:#ffa38d}.tools{justify-content:center;flex-wrap:wrap}
+.stage{position:relative;min-width:0}canvas{width:100%;height:clamp(430px,65vh,870px);touch-action:none;display:block;cursor:grab;outline-offset:-3px}
+canvas:active{cursor:grabbing}.tools{position:absolute;right:0;bottom:16px}
+.measure{position:absolute;right:0;top:16px;pointer-events:none}
+nav{margin:12px 0 20px;gap:0}nav button{text-align:left;flex:1;padding:14px 0;line-height:1.8;border:0;border-top:var(--rule);background:none;border-radius:0}
+nav button[aria-pressed=true]{background:none;border-color:var(--detail);color:var(--detail)}
+nav b{display:block;font:normal 20px Instrument,Georgia,serif;letter-spacing:0;text-transform:none;margin-top:4px}
+section{display:grid;grid-template-columns:28% auto;border-top:var(--rule);padding:22px 0;gap:10px}
+h2{font:normal 25px Instrument,Georgia,serif;margin:0}section p{max-width:73ch;margin:0}
+footer{border-top:var(--rule);padding:20px 0}a{color:inherit}
+@media(max-width:740px){article,section{display:block}header{height:52px}small,button,footer,.measure{font-size:10px;letter-spacing:.025em}.brand{font-size:22px}
+h1{margin:16px 0 6px;font-size:clamp(29px,8.9vw,53px)}.tag{display:none}p{font-size:14px;margin:5px 0 9px;max-width:none}.rings{margin-top:8px}
+canvas{height:41svh;min-height:280px}.tools{position:static}button{padding:7px 10px}.measure{top:6px}nav b{font:12px system-ui;letter-spacing:-.02em}nav{margin-bottom:4px}nav button{padding:10px 0}section{padding-top:14px}footer{flex-wrap:wrap}}
+header a{text-decoration:none}
+header a:hover,footer a:hover{color:var(--detail)}
+:focus-visible{outline:2px solid var(--detail);outline-offset:3px}
+#loading{position:absolute;left:50%;top:45%;transform:translateX(-50%);text-align:center;width:80%}
+</style></head><body>
+<main>
+<header><a class=brand href="../index.html">AnimSpec <i>Atelier</i></a><a href="../index.html#the-smallest-storm">← Back to exhibition</a></header>
+<article>
+<div><div class=tag>Navier–Stokes &nbsp; / &nbsp; 03</div><h1>The Smallest <i>Storm</i></h1>
+<p>Choose a moment and drag to turn it. Hide a colour to follow one ring through the collision.</p>
+<div class=rings><button id=cold aria-pressed=true>● Jade</button><button id=warm aria-pressed=true>● Ember</button></div></div>
+<div class=stage><canvas tabindex=0 aria-label="3D currents. Drag or use arrow keys to rotate, plus and minus to zoom."></canvas>
+<div id=loading role=status>Loading the sculpture…<noscript> Enable JavaScript to rotate the rings or <a href="../media/the-smallest-storm.mp4">watch the film</a>.</noscript></div>
+<div class=measure></div>
+<div class=tools><button id=spin aria-pressed=false>Orbit</button><button id=minus aria-label="Zoom out">−</button><button id=plus aria-label="Zoom in">+</button><button id=reset>Reset view</button></div></div>
+</article>
+<nav aria-label="Five moments from the simulation"></nav>
+<section><h2 id=head></h2><p id=note aria-live=polite></p></section>
+<footer><span>153,600 sampled tracers &nbsp; / &nbsp; 128³ grid</span><a href="https://www.claymath.org/millennium-problems/navier-stokes-equation/" target="_blank" rel=noopener>Read the open problem ↗</a></footer>
+</main>
+<script src="points.js"></script>
+<script>
+if (typeof stormPoints === 'undefined') {
+ document.querySelector('#loading').innerHTML='The sculpture could not load. Reload this page or <a href="../media/the-smallest-storm.mp4">watch the film</a>.'
+ document.querySelectorAll('button').forEach(button=>button.disabled=true)
+} else {
+const $=s=>document.querySelector(s), c=$('canvas'),g=c.getContext('2d'), temp=document.createElement('canvas'), ctx=temp.getContext('2d')
+const frames=stormPoints
+const scenes=[
+['01','Approach',30,24,.54,'Two currents','Each ring is a loop of rotating fluid, like a smoke ring. Jade and ember mark where the particles started. Turn the pair until one ring disappears behind the other.'],
+['08.6','Contact',180,28,.21,'A frayed edge','The rings slow one another down. As they widen, the outer strands stretch back into the space the rings have just crossed.'],
+['13.1','Collision',270,32,.49,'A narrow seam','The tracers are near their closest approach to the middle plane. Try turning off ember. The jade ring is already folding back on itself.'],
+['18.5','Folding',376,39,1.52,'One shape or two?','Look straight down the axis and the two rings seem to fuse. Drag sideways to find the gap again. A weak crosscurrent has bent the strands into different shapes.'],
+['30.8','Wake',620,46,1.14,'Where does it stop?','Can a smooth three-dimensional flow develop a singularity in finite time? This is the open question behind the work. A simulation has a smallest cell. It cannot tell us what happens at every smaller scale.']]
+let pts,idx=3,yaw,pitch,zoom,spinning=false,drag=null,w,h,pic,field,raf=0,last=0
+const pressed=id=>$(id).getAttribute('aria-pressed')==='true'
+function set(id,b){$(id).setAttribute('aria-pressed',b)}
+function queue(){if(!raf)raf=requestAnimationFrame(draw)}
+function size(){
+ let ratio=Math.min(2,devicePixelRatio,1220/c.clientWidth,930/c.clientHeight)
+ w=c.width=temp.width=Math.round(c.clientWidth*ratio);h=c.height=temp.height=Math.round(c.clientHeight*ratio)
+ pic=ctx.createImageData(w,h);field=new Float32Array(w*h*2);queue()
+}
+function draw(now){
+ raf=0
+ if(spinning){yaw+=Math.min(.05,(now-last)*.001)*.31;queue()}last=now
+ field.fill(0)
+ const scale=.465*Math.min(w,h)*zoom/scenes[idx][3],a=Math.sin(yaw),b=Math.cos(yaw),d=Math.sin(pitch),e=Math.cos(pitch),half=pts.length/2
+ const gain=scale*.115
+ for(let side=0;side<2;side++){
+ if(!pressed(side?'#warm':'#cold'))continue
+ for(let n=side*half;n<(side+1)*half;n+=3){
+ let x=pts[n],y=pts[n+1],z=pts[n+2],r=x*a+z*b,u=x*b-z*a,v=y*e-r*d,depth=r*e+y*d
+ const s=scale*200/(200-depth),px=w*.5+u*s,py=h*.5+v*s
+ if(px<0||px>=w-1||py<0||py>=h-1)continue
+ const i=px|0,j=py|0,k=2*(j*w+i)+side,fx=px-i,fy=py-j
+ const power=gain*(1+depth*.013)
+ field[k]+=power*(1-fx)*(1-fy);field[k+2]+=power*fx*(1-fy);field[k+w*2]+=power*(1-fx)*fy;field[k+w*2+2]+=power*fx*fy
+ }}
+ let pixels=pic.data
+ for(let i=0;i<w*h;i++){
+ let left=field[2*i],right=field[2*i+1],r=left*.05+right*1.65,t=left*1.26+right*.23,b=left*1.19+right*.095
+ pixels[4*i]=255*r/(1+r);pixels[4*i+1]=251*t/(1+t);pixels[4*i+2]=255*b/(1+b);pixels[4*i+3]=255
+ }
+ ctx.putImageData(pic,0,0)
+ g.fillStyle='#030609';g.fillRect(0,0,w,h);g.save();g.globalCompositeOperation='screen';g.drawImage(temp,0,0)
+ g.filter='blur(3px)';g.globalAlpha=.62;g.drawImage(temp,0,0)
+ g.filter='blur(22px)';g.globalAlpha=.74;g.drawImage(temp,0,0);g.restore()
+}
+function orbit(b){spinning=b;set('#spin',b);queue()}
+function reset(){yaw=scenes[idx][4];pitch=-.14;zoom=1;orbit(false);set('#cold',true);set('#warm',true)}
+function show(i){
+ idx=i;let scene=scenes[i]
+ const bytes=atob(frames[i])
+ pts=new Float32Array(bytes.length/2)
+ for(let k=0;k<pts.length;k++){
+   const value=bytes.charCodeAt(k*2)+256*bytes.charCodeAt(k*2+1)
+   pts[k]=(value-32768)/512
+ }
+ $('#head').textContent=scene[5];$('#note').textContent=scene[6];$('.measure').textContent='Step '+scene[2]+' / 680'
+ document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+ reset()
+}
+scenes.forEach(([t,name],i)=>{let b=document.createElement('button');b.innerHTML='00:'+t+'<b>'+name+'</b>';b.onclick=()=>show(i);$('nav').append(b)})
+for(let id of ['#cold','#warm'])$(id).onclick=()=>{set(id,!pressed(id));if(!pressed('#cold')&&!pressed('#warm'))set(id==='#cold'?'#warm':'#cold',true);queue()}
+function magnify(k){zoom=Math.max(.52,Math.min(3,zoom*k));queue()}
+$('#plus').onclick=()=>magnify(1.18);$('#minus').onclick=()=>magnify(1/1.18);$('#spin').onclick=()=>orbit(!spinning);$('#reset').onclick=reset
+c.onpointerdown=e=>{orbit(false);c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+c.onlostpointercapture=()=>drag=null
+c.onpointermove=e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.009;pitch-=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];queue()}
+c.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key))return
+ e.preventDefault();orbit(false);yaw+=.15*((e.key==='ArrowLeft')-(e.key==='ArrowRight'));pitch+=.15*((e.key==='ArrowUp')-(e.key==='ArrowDown'))
+ if(e.key.length===1)magnify(e.key==='-'?1/1.18:1.18);queue()}
+show(idx);size();window.onresize=size
+$('#loading').hidden=true
+}
+</script></body></html>

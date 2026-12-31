@@ -6,18 +6,21 @@ An online collection of moving images, stills and studio studies made with AnimS
 
 ![Light Years Apart, a point of light between blue and amber profiles](media/crossing.jpg)
 
-## Opening exhibitions
+## Exhibitions
 
 - **Light Years Apart** brings two profiles together out of 119,625 catalogue stars. Watch the 48-second film, view three stills or compare two twelve-second cuts in the [studio](https://animspec.github.io/atelier/#studio). The finished work uses Study A.
 - **The Moon Keeps Time** compresses a day of observations in San Francisco Bay into a 24-second moving print. Three stills show the bay at midnight, low water and late afternoon.
+- **[The Smallest Storm](https://animspec.github.io/atelier/#the-smallest-storm)** follows two colliding vortex rings for 32 seconds. Three stills and an [interactive sculpture](https://animspec.github.io/atelier/storm/) let you look inside the currents. Drag or use the arrow keys to turn each of five moments. Toggle Jade or Ember to follow one ring. Use + and − to zoom.
 
 ## Visit or run locally
 
-For offline viewing, extract the whole project and open `index.html` in a desktop browser. Keep the media and fonts folders beside it.
+For offline viewing, extract the whole project and open `index.html` in a desktop browser. Keep the media, fonts and storm folders beside it.
 
 This is a static website. Serve this directory with a web server that supports byte-range requests, for example `npx --yes http-server . -p 8080`, and visit http://localhost:8080. No external font, video host, tracking script or API key is required. GitHub Pages serves the root of main. All media paths are relative.
 
-Check both film players and exhibition notes, filter the stills, navigate the viewer with arrow keys and close it with Escape. In the studio, pause at 5.5 seconds and switch between A and B. Only A should show the bright crossing. The controls should preserve playback position.
+Check all three film players and exhibition notes, filter the stills, navigate the viewer with arrow keys and close it with Escape. In the studio, pause at 5.5 seconds and switch between A and B. Only A should show the bright crossing. The controls should preserve playback position.
+
+The sculpture loads only on its own page. Its five snapshots in `storm/points.js` are base64-encoded arrays of little-endian unsigned 16-bit XYZ triples. Each coordinate is offset by 32768 and scaled by 512. Samples come from steps 30, 180, 270, 376 and 620, taking every third particle in each ring. Reset view restores the camera and both colours at the chosen step. Verify each moment, rotation, zoom and colour isolation on touch and keyboard.
 
 ## Curating work
 
