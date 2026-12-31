@@ -76,3 +76,7 @@ dialog::backdrop{background:black}.topbar,#under,#display{width:100%;max-width:1
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,.art img{transition:none}}
 .credits header{position:static}.credits h1{font-size:clamp(48px,7.5vw,130px)}.credits h2{font-size:clamp(40px,4.4vw,82px)}.credits p{font-size:17px;max-width:70ch;margin-block:16px}
 @media(max-width:480px){.credits header .brand{font-size:23px}.credits header{font-size:12px}}
+.skip{position:absolute;left:10px;top:10px;transform:translateY(-180%);z-index:5;background:var(--bg);padding:12px}
+.skip:focus{transform:none}.mobileArtist{display:none}
+@media(max-width:950px){.mobileArtist{display:block}}
+@media(min-width:951px){.hero.sea h1{font-size:min(7.7vw,148px)}}

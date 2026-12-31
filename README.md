@@ -4,12 +4,16 @@
 
 An online collection of moving images, stills and studio studies made with AnimSpec.
 
+![Light Years Apart, a point of light between blue and amber profiles](media/crossing.jpg)
+
 ## Opening exhibitions
 
 - **Light Years Apart** brings two profiles together out of 119,625 catalogue stars. Watch the 48-second film, view three stills or compare two twelve-second cuts in the [studio](https://animspec.github.io/atelier/#studio). The finished work uses Study A.
 - **The Moon Keeps Time** compresses a day of observations in San Francisco Bay into a 24-second moving print. Three stills show the bay at midnight, low water and late afternoon.
 
 ## Visit or run locally
+
+For offline viewing, extract the whole project and open `index.html` in a desktop browser. Keep the media and fonts folders beside it.
 
 This is a static website. Serve this directory with a web server that supports byte-range requests, for example `npx --yes http-server . -p 8080`, and visit http://localhost:8080. No external font, video host, tracking script or API key is required. GitHub Pages serves the root of main. All media paths are relative.
 
