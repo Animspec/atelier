@@ -1,0 +1,14 @@
+# AnimSpec Atelier
+
+> A museum of artist-led moving images and stills made with AnimSpec.
+
+## Collection
+
+- [Exhibitions](https://animspec.github.io/atelier/#exhibitions) — Light Years Apart and The Moon Keeps Time
+- [Stills](https://animspec.github.io/atelier/#stills) — Six views from two works
+- [Studio](https://animspec.github.io/atelier/#studio) — Compare two 12-second studies, changing one light gesture
+- [Sources and rights](https://animspec.github.io/atelier/credits.html) — Credit the original sources and distinguish measured values from the artist’s choices
+
+## Making a study
+
+- [Atelier skill](https://github.com/Animspec/animspec-skills/blob/main/skills/animspec-atelier/SKILL.md) — Start from the artist’s material and ask one consequential question. Keep the artist’s decisions separate from the assistant’s interpretation.

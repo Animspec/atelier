@@ -1,0 +1,26 @@
+# AnimSpec Atelier
+
+[Visit the museum](https://animspec.github.io/atelier/) · [Artist collaboration skill](https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-atelier)
+
+An online collection of moving images, stills and studio studies made with AnimSpec.
+
+## Opening exhibitions
+
+- **Light Years Apart** brings two profiles together out of 119,625 catalogue stars. Watch the 48-second film, view three stills or compare two twelve-second cuts in the [studio](https://animspec.github.io/atelier/#studio). The finished work uses Study A.
+- **The Moon Keeps Time** compresses a day of observations in San Francisco Bay into a 24-second moving print. Three stills show the bay at midnight, low water and late afternoon.
+
+## Visit or run locally
+
+This is a static website. Serve this directory with a web server that supports byte-range requests, for example `npx --yes http-server . -p 8080`, and visit http://localhost:8080. No external font, video host, tracking script or API key is required. GitHub Pages serves the root of main. All media paths are relative.
+
+Check both film players and exhibition notes, filter the stills, navigate the viewer with arrow keys and close it with Escape. In the studio, pause at 5.5 seconds and switch between A and B. Only A should show the bright crossing. The controls should preserve playback position.
+
+## Curating work
+
+To propose a piece, open an issue with the preferred credit, a short description in the artist’s own words, permitted uses, viewing conditions, an accessible visual description and the source of any material you adapted. Keep unpublished work private until the artist agrees to public display. A still can stand alone. A moving work benefits from a poster and a short loop with clear sound and timing notes.
+
+The exhibition records and still captions live in museum.js. Keep the corresponding exhibition cards in index.html and records in credits.html in sync. Store web copies in media and retain masters separately. Check frame boundaries, phone viewing, reduced motion, sound and captions where applicable.
+
+## Rights
+
+See [collection records](credits.html) for attribution, source transformations and licenses. The HYG-derived visuals for Light Years Apart are under CC BY-SA 4.0. The fonts have their own license files. No blanket permission to reuse music or other artworks is implied.
