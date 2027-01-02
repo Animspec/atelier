@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>The Second Waking · AnimSpec Atelier</title>
+<meta name="description" content="A minute between a dream and morning. Watch the film, compare its two silent studies and explore three stills from The Second Waking.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="room.css">
+<script defer src="room.js"></script>
+</head>
+<body>
+<header><a href="../index.html" class="brand"><img src="../mark.svg" alt="">AnimSpec <i>Atelier</i></a>
+<nav><a href="#film">Film</a><a href="#studies">Studies</a><a href="#stills">Stills</a></nav></header>
+<main>
+<section id="film" aria-label="Screening room">
+ <div class="screen">
+  <video playsinline controls preload="none" poster="../media/departure.jpg" src="../media/the-second-waking.mp4" aria-label="The Second Waking, a one-minute film with instrumental music" aria-describedby="description"></video>
+  <div class="cover" hidden>
+   <div class="eyebrow">Exhibition &nbsp; / &nbsp; 04</div>
+   <h1>The Second <i>Waking</i></h1>
+   <div class="watch"><button id="watch"><span class="triangle"></span>Watch film</button><span>01:00 &nbsp; · &nbsp; Sound</span></div>
+  </div>
+ </div>
+ <div class="line"><a href="#studies">Inside the studio &nbsp; ↓</a><a href="../media/the-second-waking.mp4" download="The-Second-Waking.mp4">Download film &nbsp; ↘</a></div>
+ <p role="status" id="notice"></p>
+ <div class="introduction">
+  <h2>The world wakes twice.</h2>
+  <div><p>Once when the light returns. Once when something small notices.</p>
+  <p>The artist brought a question to the studio. How could a moving image hold the strange seconds when you’re awake and still inside a dream?</p>
+  <details><summary>Film description</summary><p id="description">An eclipse floats over violet water. As the view widens, the entire landscape fits inside the pupil of a vast eye. The eye closes and opens over a paper crane. The crane drifts through the first dawn. At the second blink it stirs, lifts off and flies into the iris. A glassy note grows into a swell of strings, then falls away. The eclipse returns.</p></details></div>
+ </div>
+</section>
+<section id="studies" class="duet">
+ <div>
+  <div class="eyebrow">Two studies &nbsp; / &nbsp; 12 seconds each</div>
+  <h2>One small <i>gesture</i></h2>
+  <p>Watch A, then B. Switch at any moment to hold your place. Where does your attention go?</p>
+  <div class="choices" role="group" aria-label="Silent studies"><button aria-pressed="true">Study A</button><button aria-pressed="false">Study B</button></div>
+  <details><summary>Why keep both?</summary>
+  <p>In A the paper crane takes the morning for granted. In B the same light startles it. The artist wanted both moments, so we gave the crane two mornings. The first gives it time to drift. The second gives it a reason to fly.</p>
+  <button id="revisit">Return to the second blink &nbsp; ↗</button></details>
+ </div>
+ <div class="player">
+  <div class="mask"><video muted playsinline preload="metadata" src="../media/waking-studies.mp4" aria-label="Study A"></video></div>
+  <div class="transport"><button id="toggle">Play</button><input type="range" aria-label="Study time" min="0" max="12" step=".001" value="0"><output>0.0 / 12s</output><button id="again" aria-label="Restart study">↺</button></div>
+  <p id="problem" role="status"></p>
+ </div>
+</section>
+<section id="stills">
+ <div class="eyebrow">Three stills &nbsp; / &nbsp; 3840 × 2160</div>
+ <h2>From the <i>film</i></h2>
+ <div class="plates">
+ <figure><button><img src="../media/umbra.jpg" loading="lazy" alt="A black sun ringed in gold above a violet sea"></button><figcaption>Umbra <a href="../media/umbra.jpg" download="Umbra.jpg" aria-label="Download Umbra">4K &nbsp; ↘</a></figcaption></figure>
+ <figure><button><img src="../media/adrift.jpg" loading="lazy" alt="Warm light folds across a paper crane drifting on rippled water"></button><figcaption>Adrift <a href="../media/adrift.jpg" download="Adrift.jpg" aria-label="Download Adrift">4K &nbsp; ↘</a></figcaption></figure>
+ <figure><button><img src="../media/departure.jpg" loading="lazy" alt="A crane trails golden light beside a great iris in the sky"></button><figcaption>Departure <a href="../media/departure.jpg" download="Departure.jpg" aria-label="Download Departure">4K &nbsp; ↘</a></figcaption></figure>
+ </div>
+</section>
+<section class="making">
+ <div><div class="eyebrow">A studio exercise</div><h2>Try a <i>second pass</i></h2></div>
+ <div><p>Imagine something impossible that happens every morning. Make one short study where everything takes it for granted. In a second, let just one detail notice. Keep the camera, timing and light the same.</p>
+ <a href="../index.html#artists">Start a study in Atelier &nbsp; ↗</a>
+ <details><summary>Materials and process</summary><p>AnimSpec 1.1.0 draws the sky, the iris, reflections and a folded bird at 24 frames per second. Both studies use seed 813. The longer film adds a camera move down to the water, a second blink and the flight back into the eye. The three stills were rendered directly at 4K. The original instrumental score was generated with OpenAI Sound.</p></details></div>
+</section>
+</main>
+<footer><a href="../index.html">← &nbsp; AnimSpec Atelier</a><a href="../credits.html#waking">Credits</a><a href="#film">Back to top ↑</a></footer>
+<dialog aria-label="View still"><button class="close" aria-label="Close still">×</button><img alt=""></dialog>
+</body>
+</html>

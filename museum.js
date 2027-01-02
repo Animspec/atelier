@@ -14,7 +14,12 @@ const works = [
     sculpture:'storm/index.html',
     alt:'Jade and ember strands form a luminous ring around a tangle of fine red threads.',
     description:'Two glowing rings approach and fold into one another. A low sustained note gives way to bell tones as the view turns and moves inside the strands.',
-    notes:'Jade and ember tell you where each particle began. At 18.5 seconds the view down the axis turns two rings into one. Open the sculpture and turn that moment sideways. How much of the collision can you still see?'}
+    notes:'Jade and ember tell you where each particle began. At 18.5 seconds the view down the axis turns two rings into one. Open the sculpture and turn that moment sideways. How much of the collision can you still see?'},
+  {title:'The Second Waking',emphasis:'Waking',src:'the-second-waking',image:'departure',seconds:60,
+    room:'second-waking/index.html',
+    alt:'A paper crane traces a golden arc beside a huge eye in a sky of stars.',
+    description:'An eclipse recedes into an iris. A crane drifts through one morning, takes flight in the next and disappears into the light. An ambient instrumental score rises from silence.',
+    notes:'The artist imagined the passage from dreaming to waking. In one study the crane takes the sunrise for granted. In the other, it startles. Both gestures found a place in the finished film.'}
 ]
 const plates = [
   [0,'profiles','Recognition','Two nearly formed profiles look across a black interval.'],
@@ -25,7 +30,10 @@ const plates = [
   [1,'evening','Afternoon','A red disc hangs over the bay at four in the afternoon.'],
   [2,'approach','Approach','Two rippling rings of blue-green and red light drift toward one another.'],
   [2,'folding','Folding',works[2].alt],
-  [2,'filaments','Filaments','A close view of delicate red threads between arcs of blue and green particles.']
+  [2,'filaments','Filaments','A close view of delicate red threads between arcs of blue and green particles.'],
+  [3,'umbra','Umbra','Sunlight traces the rim of a dark disc over violet waves.'],
+  [3,'adrift','Adrift','A folded paper crane floats on water in the first morning light.'],
+  [3,'departure','Departure',works[3].alt]
 ]
 const icon = (name,cls='') => '<svg aria-hidden="true" class="'+cls+'"><use href="#'+name+'"/></svg>'
 let featured=0
@@ -38,7 +46,7 @@ function feature(step){
   $('.hero').classList.toggle('storm',!!w.sculpture)
   $('.explore').hidden=!w.sculpture
   $('h1').innerHTML=w.title.replace(w.emphasis,'<i>'+w.emphasis+'</i>')
-  $('.runtime').textContent='00:'+w.seconds
+  $('.runtime').textContent=w.seconds===60?'01:00':'00:'+w.seconds
   $('#count').textContent='0'+(featured+1)
 }
 $('#prev').onclick=()=>feature(-1)
@@ -61,7 +69,8 @@ function viewer(kind,title){
 }
 $('#dismiss').onclick=()=>modal.close()
 modal.onclose=()=>{display.replaceChildren();plateIndex=null}
-function sculptureLink(w){
+function exhibitionLink(w){
+  if(w.room)return '<a class="outline" href="'+w.room+'">Enter exhibition '+icon('arrow','up')+'</a>'
   return w.sculpture ? '<a class="outline" href="'+w.sculpture+'">Explore sculpture '+icon('arrow','up')+'</a>' : ''
 }
 function watch(i){
@@ -73,7 +82,7 @@ function watch(i){
   v.setAttribute('aria-label',w.title)
   v.controls=v.playsInline=v.loop=true
   display.append(v)
-  under.innerHTML='<p>'+w.description+'</p>'+sculptureLink(w)+'<a class="link" href="'+v.src+'">Open MP4 '+icon('arrow','up')+'</a>'
+  under.innerHTML='<p>'+w.description+'</p>'+exhibitionLink(w)+'<a class="link" href="'+v.src+'">Open MP4 '+icon('arrow','up')+'</a>'
   v.play().catch(()=>{ /* Native controls remain available for manual playback. */ })
 }
 function notes(i){
@@ -81,7 +90,7 @@ function notes(i){
   viewer('Exhibition notes   /   0'+(i+1),w.title)
   display.innerHTML='<div class="label"><img src="media/'+w.image+'.jpg" alt="'+w.alt+'"><div><p>'+w.notes+'</p><p>Moving image with sound · '+w.seconds+' seconds</p><button class="primary">'+icon('play')+'Watch film</button></div></div>'
   $('.label button').onclick=()=>watch(i)
-  under.innerHTML=sculptureLink(w)+'<a class="link" href="credits.html">Sources and credits '+icon('arrow','up')+'</a>'
+  under.innerHTML=exhibitionLink(w)+'<a class="link" href="credits.html">Sources and credits '+icon('arrow','up')+'</a>'
 }
 $('#watch').onclick=()=>watch(featured)
 $('#details').onclick=()=>notes(featured)
@@ -90,7 +99,7 @@ all('[data-notes]').forEach(b=>b.onclick=()=>notes(+b.dataset.notes))
 function inspect(index){
   index=(index+filtered.length)%filtered.length
   const [id,image,title,alt]=filtered[index]
-  viewer('Still   /   0'+(index+1)+' of 0'+filtered.length,title)
+  viewer('Still   /   '+String(index+1).padStart(2,'0')+' of '+String(filtered.length).padStart(2,'0'),title)
   plateIndex=index
   display.innerHTML='<img alt="'+alt+'" src="media/'+image+'.jpg">'
   under.innerHTML='<button class="link">'+works[id].title+' '+icon('play')+'</button><a class="link" target="_blank" rel="noopener" href="media/'+image+'.jpg">Full size '+icon('arrow','up')+'</a><div><button class="round" aria-label="Previous still">'+icon('arrow','left')+'</button><button class="round" aria-label="Next still">'+icon('arrow')+'</button></div>'
@@ -176,6 +185,7 @@ If Atelier is missing, help me install it for my assistant using the instruction
 }
 ideas.forEach((button,index)=>button.onclick=()=>{
   currentIdea=index
+  $('#dream-example').hidden=button.textContent!=='Imagination'
   ideas.forEach(el=>el.setAttribute('aria-pressed',el===button))
   promptField.value=drafts[index]
   promptChanged()
