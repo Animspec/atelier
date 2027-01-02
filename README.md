@@ -8,7 +8,7 @@ An online collection of moving images, stills and studio studies made with AnimS
 
 ## Start a study
 
-Choose Memory, Data or Sound. [Edit the starter prompt](https://animspec.github.io/atelier/#artists), [install the AnimSpec skills](https://github.com/Animspec/animspec-skills#install-the-plugin), and paste it into a new assistant session. Switching prompts preserves each draft until you reload the page. Use **Read the full prompt** to check the creative brief, A/B instructions and setup links before copying. The museum sends nothing to an agent. The assistant runs the studio session. For a worked example, compare the [two studies](https://animspec.github.io/atelier/#studio) at 5.5 seconds and open the notes to see how the artist chose the final gesture.
+Choose Memory, Data, Sound or Imagination. [Edit the starter prompt](https://animspec.github.io/atelier/#artists), [install the AnimSpec skills](https://github.com/Animspec/animspec-skills#install-the-plugin), and paste it into a new assistant session. Switching prompts preserves each draft until you reload the page. Use **Read the full prompt** to check the creative brief, A/B instructions and setup links before copying. The museum sends nothing to an agent. The assistant runs the studio session. For a worked example, compare the [two studies](https://animspec.github.io/atelier/#studio) at 5.5 seconds and open the notes to see how the artist chose the final gesture.
 
 Ask for the master, editable AnimSpec file, source assets, rendering instructions and credits. Exhibition is a separate choice.
 
