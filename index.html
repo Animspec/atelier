@@ -10,8 +10,8 @@
 <meta property="og:description" content="A museum of moving images. Explore The Smallest Storm, our first interactive sculpture.">
 <meta property="og:image" content="https://animspec.github.io/atelier/media/crossing.jpg">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="museum.css?v=3">
-<script defer src="museum.js?v=3"></script>
+<link rel="stylesheet" href="museum.css?v=4">
+<script defer src="museum.js?v=4"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -49,7 +49,8 @@
  </div>
 </section>
 <section class="block" id="exhibitions">
- <div class="sectionTitle"><h2>Exhibitions</h2><span class="micro">Moving image &nbsp; / &nbsp; 03</span></div>
+ <div class="sectionTitle"><h2>Exhibitions</h2><span class="micro">Moving image &nbsp; / &nbsp; 03</span>
+  <a class="outline" href="#propose">Propose a piece <svg><use href="#arrow"/></svg></a></div>
  <div class="works">
  <article>
   <button class="art" data-watch="0" aria-label="Watch Light Years Apart"><img src="media/profiles.jpg" loading="lazy" alt="Two profiles emerge from a field of stars"><span class="round"><svg><use href="#play"/></svg></span><small>00:48</small></button>
@@ -88,7 +89,7 @@
   <h2>A gesture <i>of light</i></h2>
   <p>Where does your eye go just before the faces meet? Switch between two studies of the same twelve seconds, even while the film is playing.</p>
   <div class="tabs"><button aria-pressed="true" data-study="0">Study A</button><button aria-pressed="false" data-study="1">Study B</button></div>
-  <details><summary>Read the studio notes</summary><p>In A, a point of light travels from one profile to the other. In B, the space between them stays dark. The two studies share their timing, camera and music. The artist chose A for the finished film.</p></details>
+  <a class="link" href="#artists">Start your own study <svg><use href="#arrow"/></svg></a>
  </div>
  <div>
   <div class="comparison">
@@ -98,6 +99,56 @@
   <div class="controls"><button id="toggle">Play</button><input type="range" min="0" max="11.958" value="0" step=".001" aria-label="Study time"><output>00:00</output><button id="sound">Mute</button></div>
   <p class="failure" role="alert" hidden>Playback unavailable. <a href="media/a.mp4">Open A</a> or <a href="media/b.mp4">open B</a>.</p>
  </div>
+  <details id="recipe">
+   <summary>Read the studio notes · From stars to film</summary>
+   <div class="steps">
+   <p><strong>The question.</strong> Can your eye travel between two faces without the faces moving closer? The work divides 119,625 stars from the <a href="credits.html">HYG catalogue</a> between two imagined profiles.</p>
+   <p><strong>The test.</strong> Pause both 12-second studies at 5.5 seconds. A bright point and fine strands cross the gap in A. In B the gap stays dark. The camera, timing and music stay the same.</p>
+   <p><strong>The decision.</strong> The artist chose A. The crossing gives the eye a path between the faces. Find it again 20 to 32 seconds into the finished 48-second loop.</p>
+   </div>
+   <div class="tools">
+    <button class="outline" id="moment">Pause at 5.5s</button>
+    <button class="link" data-watch="0"><svg><use href="#play"/></svg>Watch the finished film</button>
+   </div>
+  </details>
+</section>
+<section class="block" id="artists" aria-labelledby="artist-title">
+ <div class="kicker">For artists</div>
+ <h2 id="artist-title">Start a <i>study</i></h2>
+ <div class="workbench">
+  <p class="promise">Make two short variations, choose what to keep and take home a film or still with its editable project.</p>
+  <div class="instructions">
+   <p>Draw an empty chair and the shadow of a window. What would make the room feel as if someone were about to arrive?</p>
+   <p>Or bring a few observations. Measure the shadow at three times of day. Make two 12-second studies from the same measurements. Change only how long the shadow pauses by the chair.</p>
+   <p class="aside">Try five minutes for your first brief. Rendering time depends on the piece and your computer.</p>
+   <a class="link" id="show-recipe" href="#studio">See how one gesture became a film <svg class="up"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="promptBox">
+   <label class="micro" for="prompt">Your starting prompt · Edit freely</label>
+   <textarea id="prompt" rows="5" spellcheck="true" aria-describedby="prompt-help">Use AnimSpec Atelier to help me make a piece about waiting. Ask what I want someone to notice, then show me two studies that differ by one gesture.</textarea>
+   <div class="tools">
+    <button type="button" class="primary" id="copy">Copy prompt</button>
+    <a class="link" href="https://github.com/Animspec/animspec-skills#install-the-plugin" target="_blank" rel="noopener">Install the skill <svg class="up"><use href="#arrow"/></svg></a>
+   </div>
+   <p id="copy-status" role="status"></p>
+   <p id="prompt-help">Paste this into a new session in your AI assistant with <strong>animspec-atelier</strong> installed. Attach a sketch if you have one. You can start with the question alone.</p>
+   <details>
+    <summary>Where do I install Atelier?</summary>
+    <p>Choose your assistant for setup instructions. The AnimSpec skills package includes Atelier.</p>
+    <div class="clients">
+     <a target="_blank" rel="noopener" href="https://github.com/Animspec/animspec-skills#codex">Codex</a>
+     <a target="_blank" rel="noopener" href="https://github.com/Animspec/animspec-skills#claude-code">Claude Code</a>
+     <a target="_blank" rel="noopener" href="https://github.com/Animspec/animspec-skills#cursor">Cursor</a>
+     <a target="_blank" rel="noopener" href="https://github.com/Animspec/animspec-skills#other-agents-and-local-rendering">Other agents</a>
+    </div>
+    <p>For an assistant that reads skill folders, give it the complete <a target="_blank" rel="noopener" href="https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-atelier">Atelier folder</a> and ask it to follow SKILL.md. You can discuss ideas immediately. Rendering locally needs Node.js 22.12 or later, npm, FFmpeg and ffprobe.</p>
+   </details>
+  </div>
+ </div>
+ <div class="finish">
+  <h3>What you keep</h3>
+  <p>You can stop at the studies, ask for a third or finish one. Ask your assistant for the full-resolution still or MP4, editable AnimSpec file, assets, credits and instructions to render it again. This page never submits your prompt. You decide whether to share the work.</p>
+ </div>
 </section>
 <section class="block info">
  <div id="about"><div class="kicker">About the museum</div>
@@ -105,15 +156,15 @@
  <p>A digital museum for moving images, stills and the experiments behind them. The collection draws on a star catalogue, a day of tide measurements and a simulation of two colliding vortex rings.</p>
  <p>Each work uses <a href="https://github.com/Animspec/animspec">AnimSpec</a> to turn an artist’s choices into a repeatable sequence of frames. All three scores were generated with OpenAI Sound.</p>
  <a class="link" href="credits.html">Sources and credits <svg class="up"><use href="#arrow"/></svg></a></div>
- <div id="artists"><div class="kicker">For artists</div>
- <h2>Start a <i>study</i></h2>
- <p>Bring a sketch, a recording, a dataset or a question. The Atelier skill helps you compare ideas, critique the result and choose what to keep.</p>
- <blockquote>“Use AnimSpec Atelier to help me make a piece about waiting. Ask what I want someone to notice, then show me two studies that differ by one gesture.”</blockquote>
- <div class="tools"><button class="outline" id="copy">Copy prompt</button><a class="link" href="https://github.com/Animspec/animspec-skills/tree/main/skills/animspec-atelier">Get the skill <svg class="up"><use href="#arrow"/></svg></a></div>
+ <div id="propose"><div class="kicker">Open submissions</div>
+ <h2>Propose a <i>piece</i></h2>
+ <p>Send a still, a moving work or an interactive piece for curatorial review. Include your preferred credit, a few words about the work, a visual description, how to experience it and what you permit the museum to show.</p>
+ <p>GitHub issues are public. Credit your sources and share only material cleared for public viewing. Keep unpublished files private. A proposal does not guarantee exhibition.</p>
+ <a class="outline" href="https://github.com/Animspec/atelier/issues/new?title=Artwork%20proposal%20%E2%80%94%20&amp;body=This%20issue%20is%20public.%20Share%20only%20material%20you%20have%20permission%20to%20publish.%0A%0A%2A%2ATitle%20and%20preferred%20credit%2A%2A%0A%0A%2A%2ADescribe%20the%20work%20in%20your%20own%20words%2A%2A%0A%0A%2A%2AVisual%20description%20for%20someone%20who%20cannot%20see%20it%2A%2A%0A%0A%2A%2AViewing%20conditions%2A%2A%20%28size%2C%20duration%2C%20loop%2C%20sound%20or%20interaction%29%0A%0A%2A%2ASources%2C%20permissions%20and%20permitted%20uses%2A%2A%0A%0A%2A%2AOptional%20public%20preview%20link%2A%2A%0A">Draft a proposal on GitHub <svg class="up"><use href="#arrow"/></svg></a>
  </div>
 </section>
 </main>
-<footer><a href="#home" class="brand"><img src="mark.svg" alt="">AnimSpec <i>Atelier</i></a><a href="https://github.com/Animspec/atelier">GitHub ↗</a><a href="credits.html">Credits</a><a href="#home">Back to top ↑</a></footer>
+<footer><a href="#home" class="brand"><img src="mark.svg" alt="">AnimSpec <i>Atelier</i></a><a href="#propose">Propose a piece</a><a href="https://github.com/Animspec/atelier">GitHub ↗</a><a href="credits.html">Credits</a><a href="#home">Back to top ↑</a></footer>
 <dialog aria-labelledby="viewer-title">
  <div class="topbar"><div><span class="micro" id="kind"></span><h2 id="viewer-title"></h2></div><button class="round" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
  <div id="display"></div><div id="under"></div>

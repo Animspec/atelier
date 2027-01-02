@@ -103,3 +103,53 @@ dialog::backdrop{background:black}.topbar,#under,#display{width:100%;max-width:1
  .hero.storm .runtime{display:none}
  .hero.storm #details{flex-basis:100%;justify-content:start}
 }
+
+/* Artist guide */
+#exhibitions .sectionTitle{flex-wrap:wrap}
+#exhibitions .micro{margin-right:auto}
+#exhibitions .outline,#propose .outline{color:var(--light);border-color:#e9c99d70}
+#studio{row-gap:24px}
+#recipe{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:22px}
+#recipe summary{color:var(--ink);width:fit-content}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin-top:10px}
+.steps strong{display:block;margin-bottom:6px}
+#recipe[open] summary,#recipe summary:hover,#studio .link,#artists .link,.clients a,#copy-status{color:var(--light)}
+#recipe p{font-size:15px}
+#recipe .tools,.promptBox .tools{flex-wrap:wrap;gap:14px 22px}
+#recipe .tools,#studio .text>.link,#propose .outline,.instructions .link{margin-top:22px}
+#recipe .outline{padding-inline:16px}
+#recipe .outline svg{width:14px}
+#recipe strong,#artists strong{font-weight:550;color:var(--ink)}
+.workbench{display:grid;grid-template-columns:1fr 1.12fr;gap:18px clamp(40px,7vw,136px);align-items:start;margin-top:36px;grid-template-rows:auto 1fr}
+.promise,.finish h3{font:400 clamp(29px,2.55vw,46px)/1.12 Instrument,serif;letter-spacing:-.015em;color:var(--ink)}
+.instructions p+p{margin-top:16px}
+.aside,.promptBox p,.clients{font-size:14px}
+.promptBox{grid-column:2;grid-row:1/3;min-width:0;background:linear-gradient(120deg,#1b1815,#101114);border:1px solid #e9c99d36;padding:clamp(22px,2.5vw,42px)}
+.promptBox label{display:block;color:var(--light)}
+#prompt{display:block;width:100%;resize:vertical;min-height:132px;field-sizing:content;margin:20px 0;color:var(--ink);background:transparent;border:0;border-left:1px solid var(--light);border-radius:0;padding:0 0 0 18px;font:400 clamp(23px,1.9vw,32px)/1.23 Instrument,serif}
+#prompt:focus-visible{outline:1px solid var(--light);outline-offset:6px}
+#copy:disabled{opacity:.45;cursor:default}
+.promptBox p:not(:empty){margin-top:14px}
+.promptBox details{margin-top:20px;border-top:1px solid var(--rule);padding-top:16px}
+.clients{display:flex;gap:8px 18px;flex-wrap:wrap;margin:14px 0}
+.clients a{text-decoration:underline;text-underline-offset:4px}
+.finish{display:grid;grid-template-columns:1fr 2.5fr;gap:32px;margin-top:44px;padding-top:32px;border-top:1px solid var(--rule)}
+.finish h3{margin:0;color:var(--light)}
+.finish p{max-width:78ch}
+@media(max-width:950px){
+ .workbench{grid-template-columns:1fr;gap:28px}
+ .workbench p{max-width:68ch}
+ .promise{max-width:34ch}
+ .promptBox{grid-column:1;grid-row:2}
+ .steps{grid-template-columns:1fr;gap:0}
+ .steps p{max-width:70ch}
+ .experiment .text>.link{grid-column:1/-1}
+ .finish{grid-template-columns:1fr;gap:14px}
+}
+@media(max-width:700px){
+ #exhibitions .micro{display:none}
+ #exhibitions .outline{padding-inline:14px;font-size:13px;gap:6px}
+ .workbench{margin-top:24px;gap:20px}
+ #prompt{min-height:150px}
+ .finish{margin-top:28px;padding-top:24px}
+}

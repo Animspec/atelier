@@ -138,7 +138,17 @@ $('#toggle').onclick=async()=>{
     await Promise.all([a.play(),b.play()])
   }catch(e){if(e.name!=='AbortError'){pauseStudies();$('.failure').hidden=false}}
 }
-seek.oninput=()=>{prepare();b.currentTime=a.currentTime=+seek.value}
+function seekStudies(time){
+  prepare()
+  b.currentTime=a.currentTime=time
+}
+seek.oninput=()=>seekStudies(+seek.value)
+$('#show-recipe').onclick=()=>{$('#recipe').open=true}
+$('#moment').onclick=()=>{
+  pauseStudies()
+  seekStudies(5.5)
+  $('#studio').scrollIntoView({block:'start'})
+}
 $('#sound').onclick=()=>{a.muted=!a.muted;$('#sound').textContent=a.muted?'Unmute':'Mute'}
 all('[data-study]').forEach((button,index)=>button.onclick=()=>{
   all('[data-study]').forEach(el=>el.setAttribute('aria-pressed',el===button))
@@ -146,16 +156,21 @@ all('[data-study]').forEach((button,index)=>button.onclick=()=>{
   a.hidden=index===1
   b.hidden=index===0
 })
-$('#copy').onclick=async()=>{
+const promptField=$('#prompt'), copy=$('#copy'), copyStatus=$('#copy-status')
+function promptChanged(){
+  copy.disabled=!promptField.value.trim()
+  copyStatus.textContent=''
+}
+promptField.oninput=promptChanged
+promptChanged()
+copy.onclick=async()=>{
+  const value=promptField.value
   try{
-    await navigator.clipboard.writeText($('blockquote').textContent.slice(1,-1))
-    $('#copy').textContent='Copied'
+    await navigator.clipboard.writeText(value)
+    if(promptField.value===value)copyStatus.textContent='Copied. Paste it into your assistant.'
   }catch{
-    const r=document.createRange()
-    r.selectNodeContents($('blockquote'))
-    getSelection().removeAllRanges()
-    getSelection().addRange(r)
-    $('#copy').textContent='Selected · Copy manually'
+    promptField.focus()
+    promptField.select()
+    copyStatus.textContent='Prompt selected. Use Copy on your device, then paste it into your assistant.'
   }
-  setTimeout(()=>$('#copy').textContent='Copy prompt',3200)
 }
