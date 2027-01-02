@@ -157,20 +157,40 @@ all('[data-study]').forEach((button,index)=>button.onclick=()=>{
   b.hidden=index===0
 })
 const promptField=$('#prompt'), copy=$('#copy'), copyStatus=$('#copy-status')
+const ideas=all('.seeds button')
+const drafts=ideas.map(button=>button.dataset.idea ?? promptField.defaultValue)
+const fullPrompt=$('#full-prompt')
+let currentIdea=0
 function promptChanged(){
+  drafts[currentIdea]=promptField.value
   copy.disabled=!promptField.value.trim()
   copyStatus.textContent=''
+  fullPrompt.value=`Use the animspec-atelier skill as my studio assistant.
+
+${promptField.value.trim()}
+
+After I answer, show me two silent 12-second studies labeled A and B. Keep everything else the same. Let me look before you explain. Ask where my attention went and let me choose either, both or a third direction.
+
+Skill — ${$('#skill-source').href}
+If Atelier is missing, help me install it for my assistant using the instructions at ${$('#install-skill').href}`
 }
+ideas.forEach((button,index)=>button.onclick=()=>{
+  currentIdea=index
+  ideas.forEach(el=>el.setAttribute('aria-pressed',el===button))
+  promptField.value=drafts[index]
+  promptChanged()
+})
 promptField.oninput=promptChanged
 promptChanged()
 copy.onclick=async()=>{
-  const value=promptField.value
+  const value=fullPrompt.value
   try{
     await navigator.clipboard.writeText(value)
-    if(promptField.value===value)copyStatus.textContent='Copied. Paste it into your assistant.'
+    if(fullPrompt.value===value)copyStatus.textContent='Copied. Paste it into your assistant.'
   }catch{
-    promptField.focus()
-    promptField.select()
-    copyStatus.textContent='Prompt selected. Use Copy on your device, then paste it into your assistant.'
+    $('#copy-preview').open=true
+    fullPrompt.focus()
+    fullPrompt.select()
+    copyStatus.textContent='Full prompt selected. Use Copy on your device, then paste it into your assistant.'
   }
 }

@@ -10,8 +10,8 @@
 <meta property="og:description" content="A museum of moving images. Explore The Smallest Storm, our first interactive sculpture.">
 <meta property="og:image" content="https://animspec.github.io/atelier/media/crossing.jpg">
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="museum.css?v=4">
-<script defer src="museum.js?v=4"></script>
+<link rel="stylesheet" href="museum.css?v=5">
+<script defer src="museum.js?v=5"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -118,20 +118,30 @@
  <div class="workbench">
   <p class="promise">Make two short variations, choose what to keep and take home a film or still with its editable project.</p>
   <div class="instructions">
-   <p>Draw an empty chair and the shadow of a window. What would make the room feel as if someone were about to arrive?</p>
-   <p>Or bring a few observations. Measure the shadow at three times of day. Make two 12-second studies from the same measurements. Change only how long the shadow pauses by the chair.</p>
+   <p>Start with a memory, a few measurements or a sound you know by heart. Pick a prompt and make it yours. The stranger the detail, the more your assistant has to work with.</p>
+   <p>For the chair study, try a sketch of your kitchen at dusk. What changes if a stripe of sunlight hesitates at the chair instead of sliding past?</p>
+   <p>For a data study, try three readings of a shadow’s length. Keep the times and units with the numbers. Decide what the measurements control and what you want to invent.</p>
    <p class="aside">Try five minutes for your first brief. Rendering time depends on the piece and your computer.</p>
    <a class="link" id="show-recipe" href="#studio">See how one gesture became a film <svg class="up"><use href="#arrow"/></svg></a>
   </div>
   <div class="promptBox">
    <label class="micro" for="prompt">Your starting prompt · Edit freely</label>
-   <textarea id="prompt" rows="5" spellcheck="true" aria-describedby="prompt-help">Use AnimSpec Atelier to help me make a piece about waiting. Ask what I want someone to notice, then show me two studies that differ by one gesture.</textarea>
+   <div class="seeds" role="group" aria-label="Choose a starting point">
+    <button type="button" aria-pressed="true">Memory</button>
+    <button type="button" aria-pressed="false" data-idea="What if a city breathed at the rhythm of my day? Ask me for three measurements and what they mean. Wait for my answer, then turn them into a skyline of lit windows. Let the same numbers drive both studies. Change only how the lights go out.">Data</button>
+    <button type="button" aria-pressed="false" data-idea="Can I hear a sound in a silent film? Ask me for a sound I would recognize with my eyes closed. Wait for my answer. Make a single thread move to its rhythm. In one study, let the thread remember the last vibration a little longer.">Sound</button>
+   </div>
+   <textarea id="prompt" rows="7" spellcheck="true" aria-describedby="prompt-help">Can an empty chair miss someone? Ask me for one detail from a room I remember, then wait. Use my answer to set the scene at dusk. Let a stripe of light cross the floor. Change only what the light does when it reaches the chair. Surprise me.</textarea>
    <div class="tools">
     <button type="button" class="primary" id="copy">Copy prompt</button>
-    <a class="link" href="https://github.com/Animspec/animspec-skills#install-the-plugin" target="_blank" rel="noopener">Install the skill <svg class="up"><use href="#arrow"/></svg></a>
+    <a class="link" id="install-skill" href="https://github.com/Animspec/animspec-skills#install-the-plugin" target="_blank" rel="noopener">Install the skill <svg class="up"><use href="#arrow"/></svg></a>
    </div>
    <p id="copy-status" role="status"></p>
-   <p id="prompt-help">Paste this into a new session in your AI assistant with <strong>animspec-atelier</strong> installed. Attach a sketch if you have one. You can start with the question alone.</p>
+   <p id="prompt-help">Paste into your AI assistant. Copy includes the <a id="skill-source" target="_blank" rel="noopener" href="https://github.com/Animspec/animspec-skills/blob/main/skills/animspec-atelier/SKILL.md">Atelier skill</a> and installation links, plus a request for two silent 12-second studies.</p>
+   <details id="copy-preview">
+    <summary>Read the full prompt</summary>
+    <textarea id="full-prompt" readonly rows="10" aria-label="Full prompt to copy"></textarea>
+   </details>
    <details>
     <summary>Where do I install Atelier?</summary>
     <p>Choose your assistant for setup instructions. The AnimSpec skills package includes Atelier.</p>

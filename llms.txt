@@ -14,7 +14,7 @@
 ## Making a study
 
 - [Atelier skill](https://github.com/Animspec/animspec-skills/blob/main/skills/animspec-atelier/SKILL.md) — Start from the artist’s material and ask one consequential question. Keep the artist’s decisions separate from the assistant’s interpretation.
-- [Start a study](https://animspec.github.io/atelier/#artists) — Edit the waiting prompt locally. [Install the AnimSpec skills](https://github.com/Animspec/animspec-skills#install-the-plugin), then paste the prompt into the artist's assistant. Ask what the artist wants someone to notice. Compare two studies that vary one gesture before explaining the difference.
+- [Start a study](https://animspec.github.io/atelier/#artists) — Choose Memory, Data or Sound. Edit the prompt locally. The full prompt includes the skill and setup links and asks for two silent 12-second studies. [Install the AnimSpec skills](https://github.com/Animspec/animspec-skills#install-the-plugin), then paste the prompt into the artist's assistant. Ask what the artist wants someone to notice. Compare two studies that vary one gesture before explaining the difference.
 - [Worked example](https://animspec.github.io/atelier/#studio) — Compare A and B at 5.5 seconds, then open the notes and watch the finished 48-second film. Study A keeps the light and its strands. The visitor can prefer another version.
 - For a finished piece, offer the master, editable project, assets, render instructions, rights and credit notes. The artist can keep the studies private.
 - [Propose a piece](https://animspec.github.io/atelier/#propose) — GitHub issues are public. Obtain permission before submitting anything. A proposal is a request for review, not consent to exhibit.
